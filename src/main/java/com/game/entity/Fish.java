@@ -26,6 +26,11 @@ public abstract class Fish {
 
     protected void initSizeByLevel() {
         switch (sizeLevel) {
+            case 0:
+                this.width = 22;
+                this.height = 15;
+                this.speed = 3.0;
+                break;
             case 1:
                 this.width = 30;
                 this.height = 20;

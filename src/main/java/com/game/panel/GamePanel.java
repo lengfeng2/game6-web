@@ -323,13 +323,47 @@ public class GamePanel extends JPanel implements ActionListener, MouseMotionList
                     iterator.remove();
                 } else if (player.isDanger(enemy)) {
                     player.takeDamage();
+                    pushPlayerAway(player, enemy);
                     if (player.getLives() <= 0) {
                         finalScore = player.getScore();
                         gameState = GameState.GAME_OVER;
                     }
+                } else {
+                    pushPlayerAway(player, enemy);
                 }
             }
         }
+    }
+
+    private void pushPlayerAway(PlayerFish player, EnemyFish enemy) {
+        double playerCenterX = player.getX() + player.getWidth() / 2;
+        double playerCenterY = player.getY() + player.getHeight() / 2;
+        double enemyCenterX = enemy.getX() + enemy.getWidth() / 2;
+        double enemyCenterY = enemy.getY() + enemy.getHeight() / 2;
+
+        double dx = playerCenterX - enemyCenterX;
+        double dy = playerCenterY - enemyCenterY;
+        double distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < 0.1) {
+            distance = 0.1;
+            dx = 1;
+            dy = 0;
+        }
+
+        double pushStrength = 15.0;
+        double newX = player.getX() + (dx / distance) * pushStrength;
+        double newY = player.getY() + (dy / distance) * pushStrength;
+
+        if (newX < 0) newX = 0;
+        if (newX > WIDTH - player.getWidth()) newX = WIDTH - player.getWidth();
+        if (newY < 45) newY = 45;
+        if (newY > HEIGHT - player.getHeight()) newY = HEIGHT - player.getHeight();
+
+        player.setX(newX);
+        player.setY(newY);
+        player.setTargetX(newX);
+        player.setTargetY(newY);
     }
 
     private void spawnEnemy() {

@@ -47,14 +47,22 @@ public class EnemyFish extends Fish {
     private static int generateEnemySizeLevel(int playerSizeLevel) {
         int[] possibleLevels;
 
-        if (playerSizeLevel <= 2) {
-            possibleLevels = new int[]{1, 2, 3};
-        } else if (playerSizeLevel <= 4) {
-            possibleLevels = new int[]{1, 2, 3, 4, 5};
-        } else if (playerSizeLevel <= 6) {
-            possibleLevels = new int[]{2, 3, 4, 5, 6, 7};
+        if (playerSizeLevel == 1) {
+            possibleLevels = new int[]{0, 0, 1, 1, 2};
+        } else if (playerSizeLevel == 2) {
+            possibleLevels = new int[]{0, 1, 1, 2, 2, 3};
+        } else if (playerSizeLevel == 3) {
+            possibleLevels = new int[]{1, 2, 2, 3, 3, 4};
+        } else if (playerSizeLevel == 4) {
+            possibleLevels = new int[]{2, 3, 3, 4, 4, 5};
+        } else if (playerSizeLevel == 5) {
+            possibleLevels = new int[]{3, 4, 4, 5, 5, 6};
+        } else if (playerSizeLevel == 6) {
+            possibleLevels = new int[]{4, 5, 5, 6, 6, 7};
+        } else if (playerSizeLevel == 7) {
+            possibleLevels = new int[]{5, 6, 6, 7, 7, 8};
         } else {
-            possibleLevels = new int[]{3, 4, 5, 6, 7, 8};
+            possibleLevels = new int[]{6, 7, 7, 8, 8, 8};
         }
 
         int count = possibleLevels.length;
